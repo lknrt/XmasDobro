@@ -40,8 +40,12 @@ background: <цвет-подложка> url(...) center top / cover no-repeat;
   логотипа и меню, оставить эмблему + кнопку «Помочь», высоту уменьшить. Transition 0.3s.
 - Reveal: IntersectionObserver, .reveal → .is-visible, fade-in-up 24px/0.6s, один раз.
 - Якоря (#feast, #concert): плавный скролл, scroll-margin-top = высота хедера + 16px.
-- Видео: facade — постер + кнопка play, iframe (Rutube) подставляется ТОЛЬКО по клику,
-  autoplay=1, allowfullscreen, loading=lazy. До клика никаких iframe.
+- Видео: контейнер 16:9 (.video) с постером assets/img/video-poster.jpg.
+iframe VK (links.md: video_embed, hd=2) вставляется ЛЕНИВО через IntersectionObserver
+(rootMargin 300px) прямо в контейнер, без клика; постер виден до загрузки iframe,
+кнопка play убирается при вставке. Автоплей не форсировать.
+iframe: allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock",
+allowfullscreen, frameborder=0, title. До подхода к блоку iframe в DOM нет.
 - Кнопки-ссылки: target="_blank" rel="noopener", href из links.md. Телефон: tel:88007070222.
 
 ## Снег (js/snow.js)

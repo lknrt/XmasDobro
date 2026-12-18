@@ -49,7 +49,7 @@ H2: Приходите послушать Щелкунчика на благот
 [Купить билет]→tickets · Изображение: assets/img/concert.jpg
 
 ## partners
-H2: Партнёры добрых дел — 8 логотипов assets/img/partner-1..8 (названия и ссылки уточняются)
+H2: Партнёры добрых дел — 8 логотипов assets/img/partner-01..08.png (названия и ссылки уточняются)
 
 ## about
 Видео-facade: постер assets/img/video-poster.jpg, подпись «Как устроена помощь» → video_embed
