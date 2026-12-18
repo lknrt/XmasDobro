@@ -4,3 +4,4 @@ desktop.ini
 *.psd
 node_modules/
 .env*
+opencode.jsonc
