@@ -392,7 +392,7 @@ h4 {
   }
 }
 
-/* Мобильный хедер: пилюля в одну строку, только «Дела Церкви» */
+/* Мобильный хедер: пилюля в одну строку, подпись 6/8px как в макете */
 @media (max-width: 767px) {
   .header__inner {
     flex-wrap: nowrap;
@@ -415,7 +415,9 @@ h4 {
   }
 
   .logo__subtitle {
-    display: none;
+    max-width: 137px;
+    font-size: 6px;
+    line-height: 8px;
   }
 }
 
@@ -465,7 +467,7 @@ h4 {
 .hero__inner {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 24px;
   width: 100%;
   min-height: calc(850px - 136px); /* высота hero минус паддинги */
@@ -499,7 +501,7 @@ h4 {
   flex-direction: column;
   justify-content: flex-start;
   gap: 12px;
-  margin-inline: 0;
+  margin: auto 0 0; /* кнопки прижаты к низу первого экрана, как в макете */
 }
 
 .hero__actions .btn {
@@ -546,7 +548,7 @@ h4 {
 
   .hero__actions {
     flex-direction: row;
-    justify-content: flex-start;
+    justify-content: flex-end; /* макет: кнопки справа внизу */
   }
 
   .hero__actions .btn {
@@ -771,9 +773,11 @@ h4 {
 .churches {
   display: flex;
   gap: 12px;
-  margin: 16px -16px 0;
-  padding-inline: 16px;
+  margin: 8px -16px 0;
+  padding: 8px 16px; /* запас под hover-сдвиг и тень, чтобы не было вертикального скролла */
   overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
   scroll-snap-type: x proximity;
   scrollbar-width: none;
 }
@@ -800,7 +804,7 @@ h4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
     margin: 24px 0 0;
-    padding-inline: 0;
+    padding: 0;
     overflow: visible;
   }
 
