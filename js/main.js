@@ -36,10 +36,11 @@
       video.dataset.loaded = '1';
       const f = document.createElement('iframe');
       f.className = 'video__frame';
-      f.src = video.dataset.videoSrc.replace(/hd=\d+/, 'hd=2');
+      f.src = video.dataset.videoSrc;
       f.title = 'Как устроена помощь — видео о работе Синодального отдела';
       f.setAttribute('frameborder', '0');
-      f.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock');
+      f.style.border = '0';
+      f.setAttribute('allow', 'clipboard-write; autoplay; encrypted-media; fullscreen; picture-in-picture');
       f.setAttribute('allowfullscreen', '');
       f.addEventListener('load', () => video.classList.add('is-loaded'), { once: true });
       video.appendChild(f);

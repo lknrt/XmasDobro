@@ -41,11 +41,12 @@ background: <цвет-подложка> url(...) center top / cover no-repeat;
 - Reveal: IntersectionObserver, .reveal → .is-visible, fade-in-up 24px/0.6s, один раз.
 - Якоря (#feast, #concert): плавный скролл, scroll-margin-top = высота хедера + 16px.
 - Видео: контейнер 16:9 (.video) с постером assets/img/video-poster.jpg.
-iframe VK (links.md: video_embed, hd=2) вставляется ЛЕНИВО через IntersectionObserver
+iframe Rutube (links.md: video_embed) вставляется ЛЕНИВО через IntersectionObserver
 (rootMargin 300px) прямо в контейнер, без клика; постер виден до загрузки iframe,
 кнопка play убирается при вставке. Автоплей не форсировать.
-iframe: allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock",
-allowfullscreen, frameborder=0, title. До подхода к блоку iframe в DOM нет.
+iframe: allow="clipboard-write; autoplay; encrypted-media; fullscreen; picture-in-picture",
+allowfullscreen, frameborder=0, border:0, title. До подхода к блоку iframe в DOM нет.
+Размеры iframe — 100% контейнера (класс .video__frame), width/height не задавать.
 - Кнопки-ссылки: target="_blank" rel="noopener", href из links.md. Телефон: tel:88007070222.
 
 ## Снег (js/snow.js)

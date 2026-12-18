@@ -15,7 +15,7 @@ church4: https://yandex.ru/maps/?rtext=~55.781215,37.731345
 church5: https://yandex.ru/maps/?rtext=~55.691430,37.594197 
 church6: https://yandex.ru/maps/?rtext=~55.863306,37.662015 
 tickets: https://prostranstvo-favor.timepad.ru/event/4335042/ 
-video_embed: https://vk.ru/video_ext.php?oid=-27377690&id=456240390&hash=072c6bfdde7d930c&hd=2
+video_embed: https://rutube.ru/play/embed/15d067590b58ac79a7aa135ec9add6c0/?skinColor=E53935
 partner1: #
 partner2: https://www.miloserdie.ru
 partner3: https://pravslovo.ru/
