@@ -41,7 +41,6 @@
       f.setAttribute('frameborder', '0');
       f.style.border = '0';
       f.setAttribute('allow', 'clipboard-write; autoplay; encrypted-media; fullscreen; picture-in-picture');
-      f.setAttribute('allowfullscreen', '');
       f.addEventListener('load', () => video.classList.add('is-loaded'), { once: true });
       video.appendChild(f);
       video.querySelector('.video__play')?.remove();

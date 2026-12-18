@@ -16,7 +16,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Manrope:wght@700;800&amp;display=swap">
 
   <link rel="preload" as="image" href="assets/bg/bg-hero-m.png" media="(max-width: 767px)">
   <link rel="preload" as="image" href="assets/bg/bg-hero-d.png" media="(min-width: 768px) and (max-width: 1919px)">
@@ -38,12 +38,14 @@
         </span>
       </a>
 
-      <nav class="nav" aria-label="Основная навигация">
+      <div class="header__menu">
+        <nav class="nav" aria-label="Основная навигация">
         <a class="nav__link" href="#feast">Праздничный пир</a>
         <a class="nav__link" href="#concert">Концерт</a>
       </nav>
 
-      <a class="btn btn--primary btn--small header__cta" href="https://diaconia.ru/reg/?utm_source=landing&amp;utm_medium=link&amp;utm_campaign=19122026" target="_blank" rel="noopener">Помочь</a>
+      <a class="btn btn--primary header__cta" href="https://diaconia.ru/reg/?utm_source=landing&amp;utm_medium=link&amp;utm_campaign=19122026" target="_blank" rel="noopener">Помочь</a>
+      </div>
     </div>
   </header>
 
@@ -53,7 +55,7 @@
     <section class="hero" id="hero">
       <div class="container hero__inner">
         <p class="hero__overline">БЛАГОТВОРИТЕЛЬНАЯ АКЦИЯ</p>
-        <h1 class="hero__title">Добро на Рождество</h1>
+        <h1 class="hero__title">Добро<br>на Рождество</h1>
         <div class="hero__actions">
           <a class="btn btn--primary" href="https://diaconia.ru/reg/?utm_source=landing&amp;utm_medium=link&amp;utm_campaign=19122026" target="_blank" rel="noopener">Пожертвовать</a>
           <a class="btn btn--outline" href="https://forms.yandex.ru/cloud/6b169efdb9e5ca2087ff0075" target="_blank" rel="noopener">Стать добровольцем</a>
@@ -142,14 +144,14 @@
               <img src="assets/svg/IdentificationBadge.svg" alt="" width="40" height="40" loading="lazy">
             </span>
             <p class="banner__text">Заполняйте анкету добровольца до 05.01</p>
-            <a class="btn btn--primary btn--small" href="https://forms.yandex.ru/cloud/6b169efdb9e5ca2087ff0075" target="_blank" rel="noopener">Заполнить</a>
+            <a class="btn btn--outline btn--banner" href="https://forms.yandex.ru/cloud/6b169efdb9e5ca2087ff0075" target="_blank" rel="noopener">Заполнить</a>
           </div>
           <div class="banner">
             <span class="banner__icon" aria-hidden="true">
               <img src="assets/svg/HandHeart.svg" alt="" width="40" height="40" loading="lazy">
             </span>
             <p class="banner__text">Помогите закупить продукты</p>
-            <a class="btn btn--primary btn--small" href="#">Помочь</a>
+            <a class="btn btn--outline btn--banner" href="#">Помочь</a>
           </div>
         </div>
 
@@ -328,12 +330,12 @@
       </div>
 
       <div class="footer__legal">
-        <p>Наименование: Православная религиозная организация Отдел по церковной благотворительности и социальному служению Русской Православной Церкви (Московского Патриархата)</p>
-        <p>Реквизиты: ИНН 7709048164 · КПП 770901001 · Банк: ПАО СБЕРБАНК г. Москва · р/с 40703810838110001646 · к/с 30101810400000000225 · БИК 044525225</p>
-        <p>Юридический адрес: 109 004, г. Москва, ул. Николоямская, д. 57, стр.7</p>
+        <p><span class="footer__label">Наименование:</span> Православная религиозная организация Отдел по церковной благотворительности и социальному служению Русской Православной Церкви (Московского Патриархата)</p>
+        <p><span class="footer__label">Реквизиты:</span> ИНН 7709048164 · КПП 770901001 · Банк: ПАО СБЕРБАНК г. Москва · р/с 40703810838110001646 · к/с 30101810400000000225 · БИК 044525225</p>
+        <p><span class="footer__label">Юридический адрес:</span> 109 004, г. Москва, ул. Николоямская, д. 57, стр.7</p>
         <div class="footer__contacts">
-          <p>Электронный адрес: <a href="mailto:otdelmp@diaconia.ru">otdelmp@diaconia.ru</a></p>
-          <p>Телефон: <a href="tel:88007070222">8-800-70-70-222</a></p>
+          <p><span class="footer__label">Электронный адрес:</span> <a href="mailto:otdelmp@diaconia.ru">otdelmp@diaconia.ru</a></p>
+          <p><span class="footer__label">Телефон:</span> <a href="tel:88007070222">8-800-70-70-222</a></p>
         </div>
       </div>
     </div>
