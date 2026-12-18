@@ -392,6 +392,33 @@ h4 {
   }
 }
 
+/* Мобильный хедер: пилюля в одну строку, только «Дела Церкви» */
+@media (max-width: 767px) {
+  .header__inner {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
+  .logo {
+    align-items: center;
+    min-width: 0;
+  }
+
+  .logo__text {
+    min-width: 0;
+  }
+
+  .logo__title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .logo__subtitle {
+    display: none;
+  }
+}
+
 /* Компактный вид на мобилке при scroll > 80 (класс ставит js/main.js) */
 @media (max-width: 767px) {
   .header.is-compact {
@@ -425,11 +452,13 @@ h4 {
 .hero {
   position: relative;
   display: flex;
-  align-items: stretch;
-  min-height: clamp(600px, 195vw, 733px);
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-height: 850px; /* высота мобильного ассета bg-hero-m.png (375×850) */
   padding: 120px 0 16px;
-  background: var(--blue-deep) url("../assets/bg/bg-hero-m.png") center top / cover no-repeat;
+  background: var(--blue-deep) url("../assets/bg/bg-hero-m.png") center bottom / cover no-repeat;
   color: var(--cream);
+  text-align: left;
   overflow: hidden;
 }
 
@@ -439,6 +468,15 @@ h4 {
   justify-content: space-between;
   gap: 24px;
   width: 100%;
+  min-height: calc(850px - 136px); /* высота hero минус паддинги */
+  margin: 0;
+  text-align: left;
+}
+
+.hero__overline,
+.hero__title {
+  text-align: left;
+  margin-inline: 0;
 }
 
 .hero__overline {
@@ -459,7 +497,9 @@ h4 {
 .hero__actions {
   display: flex;
   flex-direction: column;
+  justify-content: flex-start;
   gap: 12px;
+  margin-inline: 0;
 }
 
 .hero__actions .btn {
@@ -487,13 +527,13 @@ h4 {
 
 @media (min-width: 768px) {
   .hero {
-    min-height: clamp(560px, 59.86vw, 862px);
+    min-height: clamp(560px, 59.86vw, 862px); /* фрейм: 1440×862 */
     padding: 176px 0 70px;
     background: var(--blue-deep) url("../assets/bg/bg-hero-d.png") center top / cover no-repeat;
   }
 
   .hero__inner {
-    min-height: 560px;
+    min-height: calc(clamp(560px, 59.86vw, 862px) - 246px); /* 616px на 1440 */
   }
 
   .hero__overline {
@@ -506,7 +546,7 @@ h4 {
 
   .hero__actions {
     flex-direction: row;
-    justify-content: flex-end;
+    justify-content: flex-start;
   }
 
   .hero__actions .btn {
@@ -515,9 +555,14 @@ h4 {
 }
 
 /* 8. Секции help и feast -------------------------------------------------- */
+/* Секция «Проекты поддержки»: подложка #F6F9FE; мобильный фон привязан к низу блока */
 .help {
-  padding: 40px 0 160px;
-  background: var(--snow) url("../assets/bg/bg-help-m.png") center top / cover no-repeat;
+  padding: 40px 0 200px;
+  background-color: #F6F9FE;
+  background-image: url("../assets/bg/bg-help-m.png");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100% auto;
 }
 
 .feast {
@@ -529,6 +574,8 @@ h4 {
   .help {
     padding: 80px 0 200px;
     background-image: url("../assets/bg/bg-help-d.png");
+    background-position: center top;
+    background-size: cover;
   }
 
   .feast {
@@ -769,17 +816,19 @@ h4 {
 
 @media (min-width: 1024px) {
   .churches {
-    grid-template-columns: repeat(49, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
   }
 
-  .churches > li {
-    grid-column: span 20;
+  .churches > li:nth-child(n) {
+    flex: 0 0 auto;
+    width: calc((100% - 24px) * 20 / 49);
   }
 
   .churches > li:nth-child(1),
   .churches > li:nth-child(4),
   .churches > li:nth-child(5) {
-    grid-column: span 29;
+    width: calc((100% - 24px) * 29 / 49);
   }
 }
 
