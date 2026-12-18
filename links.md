@@ -21,6 +21,6 @@ partner2: https://www.miloserdie.ru
 partner3: https://pravslovo.ru/
 partner4: https://favorplace.ru
 partner5: https://dikona.ru
-partner6: #
+partner6: https://vk.ru/classicpost
 partner7: https://princulissart.ru/
 partner8: https://chefsmoscow.ru 
