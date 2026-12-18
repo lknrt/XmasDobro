@@ -16,6 +16,7 @@
   --red: #C1402E;
   --cream: #F2E3CE;
   --cream-light: #F8EFE1;
+  --snow: #EEF0F1; /* цвет снега на фонах секций (подложка светлых секций) */
 
   --font-head: 'Manrope', sans-serif;
   --font-body: 'Inter', sans-serif;
@@ -50,7 +51,7 @@ body {
   font-size: 16px;
   line-height: 1.6;
   color: var(--blue);
-  background-color: var(--cream-light);
+  background-color: var(--snow);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -455,6 +456,299 @@ h4 {
 
   .hero__actions .btn {
     width: 100%;
+  }
+}
+
+/* 8. Секции help и feast -------------------------------------------------- */
+.help {
+  padding: 32px 0 72px;
+  background: var(--snow) url("../assets/bg/bg-help-d.png") center top / cover no-repeat;
+}
+
+.feast {
+  padding: 40px 0 72px;
+  background: var(--snow) url("../assets/bg/bg-feast-d.png") center top / cover no-repeat;
+}
+
+@media (max-width: 767px) {
+  .help {
+    background-image: url("../assets/bg/bg-help-m.png");
+  }
+
+  .feast {
+    background-image: url("../assets/bg/bg-feast-m.png");
+  }
+}
+
+@media (min-width: 1024px) {
+  .help {
+    padding: 56px 0 112px;
+  }
+
+  .feast {
+    padding: 72px 0 120px;
+  }
+}
+
+/* Сетка карточек помощи: 1 → 3 колонки (≥1024) */
+.help__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .help__grid {
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .help__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Карточка помощи / храма */
+.help-card,
+.church-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--cream-light);
+  border-radius: var(--radius-card);
+  box-shadow: 0 10px 30px rgba(36, 63, 101, 0.06);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.help-card:hover,
+.church-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(36, 63, 101, 0.12);
+}
+
+.help-card__media,
+.church-card__media {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.help-card__media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.church-card__media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+}
+
+.help-card__title,
+.church-card__title {
+  margin: 24px 24px 0;
+  font-size: clamp(18px, 1.6vw, 20px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--wine);
+}
+
+.help-card__text {
+  margin: 12px 24px 24px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--blue);
+}
+
+.help-card > .btn,
+.church-card > .btn {
+  align-self: flex-start;
+  margin: auto 24px 24px;
+}
+
+/* 9. Feast: баннеры и храмы ------------------------------------------------ */
+.feast__banners {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.banner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+  background-color: var(--cream);
+  border-radius: var(--radius-card);
+}
+
+.banner__icon {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.banner__icon img {
+  width: 40px;
+  height: 40px;
+}
+
+.banner__text {
+  font-family: var(--font-head);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--wine);
+}
+
+@media (min-width: 768px) {
+  .banner {
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 28px;
+  }
+
+  .banner__text {
+    flex: 1 1 auto;
+  }
+
+  .banner .btn {
+    flex: 0 0 auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .feast__banners {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 36px;
+  }
+}
+
+/* Сетка храмов: 1 → 2 колонки (≥768) */
+.churches {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+@media (min-width: 768px) {
+  .churches {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 36px;
+  }
+}
+
+.church-card__address {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 24px 24px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--blue);
+  transition: color 0.25s var(--ease);
+}
+
+.church-card__address:hover {
+  color: var(--red);
+}
+
+.church-card__pin {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--blue);
+  transition: background-color 0.25s var(--ease);
+}
+
+.church-card__pin img {
+  width: 16px;
+  height: 16px;
+}
+
+.church-card__address:hover .church-card__pin {
+  background-color: var(--red);
+}
+
+/* 10. Phone-strip ---------------------------------------------------------- */
+.phone-strip {
+  padding: 28px 0;
+  background-color: var(--red);
+  color: #fff;
+}
+
+.phone-strip__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.phone-strip__text {
+  font-size: 15px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.phone-strip__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-head);
+  font-size: clamp(24px, 3.2vw, 40px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: #fff;
+  transition: opacity 0.25s var(--ease);
+}
+
+.phone-strip__icon {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+}
+
+.phone-strip__link:hover {
+  opacity: 0.82;
+}
+
+.phone-strip :focus-visible {
+  outline-color: #fff;
+}
+
+@media (min-width: 768px) {
+  .phone-strip {
+    padding: 36px 0;
+  }
+
+  .phone-strip__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .phone-strip__text {
+    max-width: 520px;
+    font-size: 17px;
+  }
+
+  .phone-strip__icon {
+    width: 36px;
+    height: 36px;
   }
 }
 
