@@ -1,0 +1,32 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "arckep": {
+      "name": "Arckep",
+      "env": ["ARCKEP_API_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": { "baseURL": "https://arckep.ru/api/v1" },
+      "models": {
+        "sonnet": {
+          "modelID": "anthropic/claude-sonnet-5-5",  // ← сверь точный ID в каталоге!
+          "name": "Claude Sonnet 5.5",
+          "limit": { "context": 200000, "output": 32000 }
+        },
+        "sol": {
+          "modelID": "openai/gpt-6.2-sol",
+          "name": "GPT-6.2 Sol",
+          "limit": { "context": 400000, "output": 32000 }
+        }
+      }
+    }
+  },
+  "mcp": {
+    "servers": {
+      "figma": {
+        "type": "local",
+        "command": ["cmd", "/c", "npx", "-y", "figma-developer-mcp", "--stdio"],
+        "environment": { "FIGMA_API_KEY": "{env:FIGMA_API_KEY}" }
+      }
+    }
+  }
+}
