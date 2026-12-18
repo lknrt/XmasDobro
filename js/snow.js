@@ -93,7 +93,7 @@
 
   /* ---------- кромки ---------- */
   function collectLedges() {
-    const els = document.querySelectorAll('.help-card, .church-card, .banner, .hero__actions .btn');
+    const els = document.querySelectorAll('.help-card, .church-card, .banner, .hero__actions .btn, .concert__content .btn, .about__content .btn');
     ledges = [...els].map(el => ({
       el,
       cap: el.classList.contains('btn') ? 12 : el.classList.contains('banner') ? 16 : 22,
@@ -159,13 +159,13 @@
     let prevX = 0, prevY = 0;
     for (let i = 0; i < n; i++) {
       surface(l, i);
-      const y = sb + 2.5 - l.h[i] * sk;
+      const y = sb + 1.5 - l.h[i] * sk;
       if (i === 0) ctx.moveTo(sx, y);
       else ctx.quadraticCurveTo(prevX, prevY, (prevX + sx) / 2, (prevY + y) / 2);
       prevX = sx; prevY = y;
     }
     ctx.lineTo(prevX, prevY);
-    for (let i = n - 1; i >= 0; i--) { surface(l, i); ctx.lineTo(sx, sb + 2.5); }
+    for (let i = n - 1; i >= 0; i--) { surface(l, i); ctx.lineTo(sx, sb + 1.5); }
     ctx.closePath();
     const g = ctx.createLinearGradient(0, l.y - l.cap, 0, l.y + Math.max(l.rL, l.rR) + 3);
     g.addColorStop(0, 'rgba(255,255,255,.98)');
