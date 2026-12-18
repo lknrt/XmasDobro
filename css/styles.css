@@ -12,6 +12,7 @@
 /* 1. Токены ---------------------------------------------------------------- */
 :root {
   --blue: #243F65;
+  --blue-deep: #042D53; /* подложка hero */
   --wine: #690319;
   --red: #C1402E;
   --red-light: #F29A82; /* акцент на тёмном фоне (контраст на --blue) */
@@ -305,6 +306,10 @@ h4 {
 
 /* Планшет: чуть больше места для навигации */
 @media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --header-height: 97px; /* на планшете хедер выше (подпись в 3 строки) */
+  }
+
   .header__inner {
     gap: 14px;
   }
@@ -384,7 +389,7 @@ h4 {
   align-items: flex-start;
   min-height: clamp(560px, 59.8vw, 862px);
   padding: 150px 0 120px;
-  background: var(--blue) url("../assets/bg/bg-hero-d.png") center top / cover no-repeat;
+  background: var(--blue-deep) url("../assets/bg/bg-hero-d.png") center top / cover no-repeat;
   color: var(--cream);
   overflow: hidden;
 }
@@ -436,7 +441,7 @@ h4 {
   .hero {
     min-height: clamp(600px, 195vw, 733px);
     padding: 168px 0 90px;
-    background: var(--blue) url("../assets/bg/bg-hero-m.png") center top / cover no-repeat;
+    background: var(--blue-deep) url("../assets/bg/bg-hero-m.png") center top / cover no-repeat;
   }
 
   .hero__overline {
@@ -789,7 +794,9 @@ h4 {
 }
 
 /* Красный --red на тёмно-синем фоне не проходит по контрасту — берём светлый тон */
-.concert .accent {
+.concert .accent,
+.hero .accent,
+.footer .accent {
   color: var(--red-light);
 }
 
@@ -1091,6 +1098,35 @@ h4 {
     margin-top: 36px;
     padding-top: 28px;
     font-size: 13px;
+  }
+}
+
+/* Широкие экраны ≥1920: фоны width1920 ------------------------------------- */
+@media (min-width: 1920px) {
+  .hero {
+    background-image: url("../assets/bg/bg-hero-d-width1920.png");
+  }
+
+  .help {
+    background-image: url("../assets/bg/bg-help-d-width1920.png");
+  }
+
+  .feast {
+    background-image: url("../assets/bg/bg-feast-d-width1920.png");
+  }
+
+  .concert {
+    background-image: url("../assets/bg/bg-concert-d-width1920.png");
+  }
+
+  .about {
+    background-image: url("../assets/bg/bg-about-d-width1920.png");
+  }
+
+  .footer {
+    background-image:
+      linear-gradient(180deg, rgba(11, 38, 68, 0) 30%, rgba(11, 38, 68, 0.86) 85%),
+      url("../assets/bg/bg-footer-d-width1920.png");
   }
 }
 
